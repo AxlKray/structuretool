@@ -167,7 +167,7 @@ anleitung(){
   const th=THEMEN.flat().find(x=>x.id===thema);
   if(th)return`<button class="zurueck" data-thema="">${svg('<path d="M15 5l-7 7 7 7"/>')}${t('Anleitung','How to',"Mode d'emploi")}</button><h1>${t(...th.titel)}</h1>${ANLEITUNG.filter(a=>a.thema===thema).map(a=>abschnitt(t(...a.titel),a.zeilen.map(zeile).join(''))).join('')}`;
   const g=[t('Schritt für Schritt','Step by step','Étape par étape'),t('Gut zu wissen','Good to know','Bon à savoir')];
-  return`<h1>${t('Anleitung','How to',"Mode d'emploi")}</h1>${THEMEN.map((l,i)=>abschnitt(g[i],l.map(x=>`<button class="thema" data-thema="${x.id}"><span class="kachel">${svg(KACHEL[x.id])}</span><span class="txt"><strong>${t(...x.titel)}</strong><small>${t(...x.inhalt)}</small></span>${svg('<path d="M9 5l7 7-7 7"/>','weiter')}</button>`).join(''))).join('')}`},
+  return`<h1>${t('Anleitung','How to',"Mode d'emploi")}</h1>${THEMEN.map((l,i)=>abschnitt(g[i],l.map(x=>`<button class="thema" data-thema="${x.id}"><span class="kachel">${svg(KACHEL[x.id])}</span><span class="txt"><strong>${t(...x.titel)}</strong>${x.inhalt[0]?`<small>${t(...x.inhalt)}</small>`:''}</span>${svg('<path d="M9 5l7 7-7 7"/>','weiter')}</button>`).join(''))).join('')}`},
 einstellungen(){
   const n=setNamen(),wahl=(k,o,a)=>o.map(([v,x])=>`<label>${x}<input type="radio" name="${k}" data-wahl="${k}" value="${v}" ${v===a?'checked':''}></label>`).join('');
   const liste=(k,titel,o,a)=>`<label>${titel}<select data-wahl="${k}">${o.map(([v,x])=>`<option value="${v}" ${v===a?'selected':''}>${x}</option>`).join('')}</select></label>`;
