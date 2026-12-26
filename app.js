@@ -45,11 +45,11 @@ const tempText=r=>{
   return t('Schnee ','Snow ','Neige ')+[...r.t].sort((a,b)=>b[1]-a[1])
     .map(b=>`${g(b[1])} ${t('bis','to','à')} ${g(b[0])}${NB}°C`).join(t(' und ',' and ',' et '))};
 const abstand=(v,b)=>Math.min(...b.map(([x,y])=>v<x?x-v:v>y?v-y:0));
-const rand=(v,b)=>Math.min(...b.map(([x,y])=>{const h=(y-x)/2;return h>0?Math.min(Math.abs(v-(x+h))/h,1):1}));
+const fern=(v,b)=>Math.min(...b.map(([x,y])=>Math.max(v-x,y-v))); // bis zum weiter entfernten Balkenende
 const sortiert=()=>{
   const T=-Z.temp/20,M=WERT[Z.feuchte],K=Z.art;
-  return ROLLEN.filter(hatDaten).map(r=>({r,a:abstand(M,r.m)+abstand(K,r.k)+abstand(T,r.t),breite:Math.round([...r.m,...r.k,...r.t].reduce((s,b)=>s+b[1]-b[0],0)*100)/100,rand:(rand(M,r.m)+rand(K,r.k)+rand(T,r.t))/3}))
-    .sort((x,y)=>Math.abs(x.a-y.a)>1e-9?x.a-y.a:x.breite!==y.breite?x.breite-y.breite:x.rand-y.rand)};
+  return ROLLEN.filter(hatDaten).map(r=>({r,a:abstand(M,r.m)+abstand(K,r.k)+abstand(T,r.t),w:Math.round((fern(M,r.m)+fern(K,r.k)+fern(T,r.t))*1000)}))
+    .sort((x,y)=>Math.abs(x.a-y.a)>1e-9?x.a-y.a:x.w-y.w)};
 const COMFORT=[['LF+','LM','LM-HZ','LG-HZ','V602'],['V612','V613','V614','V615','V602'],['V741','V742','V743','V744','V602'],['V802','V803','V804','V805','V602']];
 const CNAME=['Comfort L (linear)','Comfort 6 (V612–V615)','Comfort 7 (V741–V744)','Comfort 8 (V802–V805)'];
 const SETS={starter:['LM-HZ','V612','V602'],
@@ -71,7 +71,7 @@ function suche(){
   const liste=alle.slice(0,Math.min(Math.max(alle.filter(x=>x.a===0).length,3),6));
   const ausSet=liste.some(x=>hat(x.r))?null:alle.find(x=>hat(x.r));
   const top=ganz[0],eig=ganz.find(x=>nutzbar(x.r));
-  const besser=nutzbar(top.r)?null:!eig?top:(top.a<eig.a-1e-9||(top.a<=eig.a+1e-9&&top.breite<eig.breite-.295))?top:null;
+  const besser=nutzbar(top.r)?null:!eig?top:(top.a<eig.a-1e-9||(top.a<=eig.a+1e-9&&top.w<=eig.w-200))?top:null;
   return{liste,ausSet,besser}}
 const grund=r=>{const g=[];
   if(brauchtAntrieb(r)&&geraet()==='hsg1')g.push(t('braucht HSG 2 (mit Antrieb)','needs HSG 2 (with drive)','nécessite le HSG 2 (avec entraînement)'));
@@ -133,7 +133,7 @@ const rollenZahl=n=>n===1?t('1 Rolle','1 roller','1 rouleau'):`${n} ${t('Rollen'
 function ergebnisse(){
   const{liste,ausSet,besser}=suche(),h=Z.hinweise;
   return`<h2>${t('PASSENDE ROLLEN','BEST ROLLERS','ROULEAUX CONSEILLÉS')}</h2>
-  ${h?`<p class="fuss">${t('Alle passenden Rollen. Zuoberst die mit den schmalsten Balken: Sie sind am genauesten für diese Bedingungen.','All matching rollers. First those with the narrowest bars: they are the most specific for these conditions.','Tous les rouleaux adaptés. En premier ceux aux barres les plus étroites : ce sont les plus précis pour ces conditions.')}<br>${t('Farbiger Balken = Einsatzbereich der Rolle<br>Schwarzer Strich = deine Schneebedingungen','Coloured bar = range of the roller<br>Black line = your snow conditions',"Barre colorée = plage d'utilisation du rouleau<br>Trait noir = tes conditions de neige")}</p>
+  ${h?`<p class="fuss">${t('Alle passenden Rollen. Zuoberst die Rolle, deren Balken am besten zu deinen Bedingungen passen.','All matching rollers. First the roller whose bars best fit your conditions.','Tous les rouleaux adaptés. En premier celui dont les barres correspondent le mieux à tes conditions.')}<br>${t('Farbiger Balken = Einsatzbereich der Rolle<br>Schwarzer Strich = deine Schneebedingungen','Coloured bar = range of the roller<br>Black line = your snow conditions',"Barre colorée = plage d'utilisation du rouleau<br>Trait noir = tes conditions de neige")}</p>
   <div class="legende"><span class="ja">${JA}${t('passt','match','adapté')}</span><span class="knapp">${KNAPP}${t('knapp','close','presque')}</span><span>${FEHLT}${t('nicht im Set','not in set','pas dans le set')}</span></div>`:''}
   <div class="raster">${liste.filter(x=>x!==besser&&x.r!==besser?.r).map(x=>karte(x.r,{passt:x.a===0,wahl:true,da:nutzbar(x.r)})).join('')}</div>
   ${ausSet?`<h2>${t('BESTE AUS DEINEM SET','BEST FROM YOUR SET','MEILLEUR DE TON SET')}</h2>${h?`<p class="fuss">${t('Keine der vorgeschlagenen Rollen ist in deinem Set. Diese passt von deinen Rollen am besten.','None of the suggested rollers is in your set. This one fits best among your rollers.',"Aucun des rouleaux proposés n'est dans ton set. Celui-ci est le mieux adapté parmi les tiens.")}</p>`:''}<div class="raster">${karte(ausSet.r,{passt:ausSet.a===0,wahl:true})}</div>`:''}
