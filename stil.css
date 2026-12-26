@@ -154,3 +154,6 @@ button:disabled{opacity:.4;cursor:default}
   #druck .eintrag>*{display:block;font-size:11pt}#druck .grau{color:#555}
 }
 @page{margin:18mm}
+.titelzeile{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.titelzeile button{flex:none;border:0;background:none;color:var(--akzent);padding:8px;margin:-3px -6px 0 0}
+.titelzeile svg{width:28px;height:28px;display:block}

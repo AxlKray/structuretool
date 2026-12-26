@@ -149,7 +149,7 @@ guide(){
   <div id="ergebnis">${ergebnisse()}</div>`},
 rollen(){
   const l=ROLLEN.filter(r=>filter==='Alle'||r.c===filter);
-  return`<h1>${t('Alle Rollen','All rollers','Tous les rouleaux')}</h1><div class="filter">${['Alle',...KAT].map(c=>`<button data-filter="${c}" aria-pressed="${c===filter}" style="${FARBE[c]?`--f:${FARBE[c]}`:''}">${c==='Alle'?t('Alle','All','Tous'):katName(c)}</button>`).join('')}</div>
+  return`<div class="titelzeile"><h1>${t('Alle Rollen','All rollers','Tous les rouleaux')}</h1>${Z.ansicht==='pro'?`<button data-notiz="alle" title="${t('Alle Bemerkungen','All notes','Toutes les remarques')}" aria-label="${t('Alle Bemerkungen','All notes','Toutes les remarques')}">${svg(STIFT)}</button>`:''}</div><div class="filter">${['Alle',...KAT].map(c=>`<button data-filter="${c}" aria-pressed="${c===filter}" style="${FARBE[c]?`--f:${FARBE[c]}`:''}">${c==='Alle'?t('Alle','All','Tous'):katName(c)}</button>`).join('')}</div>
   <div class="zeile"><span>${rollenZahl(l.length)} · ${l.filter(nutzbar).length} ${t('im ausgewählten Set','in selected set','dans le set choisi')}</span>${Z.hinweise?`<span class="legende" style="margin:0"><span>${FEHLT}${t('nicht im Set','not in set','pas dans le set')}</span></span>`:''}</div>
   <div class="raster">${l.map(r=>karte(r,{pro:Z.ansicht==='pro',da:nutzbar(r)})).join('')}</div>`},
 anleitung(){
