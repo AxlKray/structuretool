@@ -141,14 +141,14 @@ function ergebnisse(){
 const SEITEN={
 guide(){
   const s=gewaehlt(),kg=t('Korngrösse','Grain size','Taille des grains'),tt=t('Schneetemperatur','Snow temperature','Température de la neige');
-  return`<h1>${t('Struktur-Guide','Structure Guide','Guide des structures')}</h1><div class="oben">
+  return`<h1>${t('SRB-Struktur-Guide','SRB Structure Guide','Guide structures SRB')}</h1><div class="oben">
   <div class="karte"><div class="kopf"><span>${tt}</span><b id="grad">${grad(Z.temp)}</b></div><div class="schieber"><span>${grad(-20)}</span><input id="temp" type="range" min="-20" max="0" step="1" value="${Z.temp}" style="--p:${(Z.temp+20)*5}%" aria-label="${tt}" aria-valuetext="${grad(Z.temp)}"><span>${grad(0)}</span></div></div>
   <div class="karte"><div class="kopf"><span>${t('Schneefeuchte','Snow moisture','Humidité de la neige')}</span><b>${FEUCHTE()[Z.feuchte]}</b></div><div class="segment">${KURZ().map((n,i)=>`<button data-feuchte="${i}" aria-pressed="${i===Z.feuchte}">${n}</button>`).join('')}</div>${Z.hinweise?`<p class="fuss">${FHINWEIS()[Z.feuchte]}</p>`:''}</div>
   <div class="karte"><div class="kopf"><span>${t('Schneeart','Snow type','Type de neige')}</span></div><div class="arten">${ARTEN().map(a=>`<button data-art="${a[0]}" aria-pressed="${a[0]===s[0]}">${korn(a[0])}${a[1]}</button>`).join('')}</div>${Z.hinweise?`<p class="fuss">${s[1]}: ${s[2]}</p>`:''}<div class="kopf korn"><span>${kg}</span></div><div class="schieber"><span>${t('fein','fine','fin')}</span><input id="korn" type="range" min="0" max="1" step="0.01" value="${Z.art}" style="--p:${Z.art*100}%" aria-label="${kg}"><span>${t('grob','coarse','gros')}</span></div></div></div>
   <div id="ergebnis">${ergebnisse()}</div>`},
 rollen(){
   const l=ROLLEN.filter(r=>filter==='Alle'||r.c===filter);
-  return`<div class="titelzeile"><h1>${t('Alle Rollen','All rollers','Tous les rouleaux')}</h1>${Z.ansicht==='pro'?`<button data-notiz="alle" title="${t('Alle Bemerkungen','All notes','Toutes les remarques')}" aria-label="${t('Alle Bemerkungen','All notes','Toutes les remarques')}">${svg(STIFT)}</button>`:''}</div><div class="filter">${['Alle',...KAT].map(c=>`<button data-filter="${c}" aria-pressed="${c===filter}" style="${FARBE[c]?`--f:${FARBE[c]}`:''}">${c==='Alle'?t('Alle','All','Tous'):katName(c)}</button>`).join('')}</div>
+  return`<div class="titelzeile"><h1>${t('Alle SRB-Rollen','All SRB rollers','Rouleaux SRB')}</h1>${Z.ansicht==='pro'?`<button data-notiz="alle" title="${t('Alle Bemerkungen','All notes','Toutes les remarques')}" aria-label="${t('Alle Bemerkungen','All notes','Toutes les remarques')}">${svg(STIFT)}</button>`:''}</div><div class="filter">${['Alle',...KAT].map(c=>`<button data-filter="${c}" aria-pressed="${c===filter}" style="${FARBE[c]?`--f:${FARBE[c]}`:''}">${c==='Alle'?t('Alle','All','Tous'):katName(c)}</button>`).join('')}</div>
   <div class="zeile"><span>${rollenZahl(l.length)} · ${l.filter(nutzbar).length} ${t('im ausgewählten Set','in selected set','dans le set choisi')}</span>${Z.hinweise?`<span class="legende" style="margin:0"><span>${FEHLT}${t('nicht im Set','not in set','pas dans le set')}</span></span>`:''}</div>
   <div class="raster">${l.map(r=>karte(r,{pro:Z.ansicht==='pro',da:nutzbar(r)})).join('')}</div>`},
 anleitung(){
