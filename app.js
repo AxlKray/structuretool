@@ -42,7 +42,7 @@ const antrieb=r=>['lin','var','zone'].includes(r.p)?t('ohne Antrieb','without dr
   :t('HSG 2: mit Antrieb','HSG 2: with drive','HSG 2 : avec entraînement');
 const tempText=r=>{
   const g=v=>{const c=Math.round(v*20);return c===0?'0':'−'+c};
-  return t('Schneetemperatur ','Snow temperature ','Température de la neige ')+[...r.t].sort((a,b)=>b[1]-a[1])
+  return t('Schnee ','Snow ','Neige ')+[...r.t].sort((a,b)=>b[1]-a[1])
     .map(b=>`${g(b[1])} ${t('bis','to','à')} ${g(b[0])}${NB}°C`).join(t(' und ',' and ',' et '))};
 const abstand=(v,b)=>Math.min(...b.map(([x,y])=>v<x?x-v:v>y?v-y:0));
 const rand=(v,b)=>Math.min(...b.map(([x,y])=>{const h=(y-x)/2;return h>0?Math.min(Math.abs(v-(x+h))/h,1):1}));
