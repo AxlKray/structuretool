@@ -103,7 +103,7 @@ const KACHEL={schnee:'<path d="M12 2.500v19M3.800 7.250l16.400 9.500M20.200 7.25
   pflege:'<path d="M10 4l1.800 5.200L17 11l-5.200 1.800L10 18l-1.800-5.200L3 11l5.200-1.800zM18.500 15l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/>',
   warum:'<path d="M8 8.500a4 4 0 1 1 6 3.500c-1.500.9-2 1.700-2 3.200M12 19.500v.1"/>',
   geraet:'<path d="M14.500 6.500a4.200 4.200 0 0 1 5.300-3l-2.600 2.600 1 2.200 2.300.9 1.500-2.500a4.200 4.200 0 0 1-6 4.300L7 20a2.100 2.100 0 0 1-3-3l9-9"/>',
-  app:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>'};
+  app:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>'};
 const TABS={guide:['Guide','Guide','Guide','<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>'],
   rollen:['Rollen','Rollers','Rouleaux','<path d="M4 7h16M7 12h10M10 17h4"/>'],
   anleitung:['Anleitung','How to',"Mode d'emploi",'<path d="M12 6c-2-1.500-5-2-9-1.500V18c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V4.500c-4-.5-7 0-9 1.500zM12 6v13.500"/>'],
@@ -165,7 +165,7 @@ anleitung(){
       default:return`<div class="${z.klein?'klein':''}"><div class="txt">${x}</div></div>`}};
   const th=THEMEN.flat().find(x=>x.id===thema);
   if(th)return`<button class="zurueck" data-thema="">${svg('<path d="M15 5l-7 7 7 7"/>')}${t('Anleitung','How to',"Mode d'emploi")}</button><h1>${t(...th.titel)}</h1>${ANLEITUNG.filter(a=>a.thema===thema).map(a=>abschnitt(t(...a.titel),a.zeilen.map(zeile).join(''))).join('')}`;
-  const g=[t('Schritt für Schritt','Step by step','Étape par étape'),t('Gut zu wissen','Good to know','Bon à savoir'),t('Die App','The app',"L'app")];
+  const g=[t('Schritt für Schritt','Step by step','Étape par étape'),t('Gut zu wissen','Good to know','Bon à savoir')];
   return`<h1>${t('Anleitung','How to',"Mode d'emploi")}</h1>${THEMEN.map((l,i)=>abschnitt(g[i],l.map(x=>`<button class="thema" data-thema="${x.id}"><span class="kachel">${svg(KACHEL[x.id])}</span><span class="txt"><strong>${t(...x.titel)}</strong><small>${t(...x.inhalt)}</small></span>${svg('<path d="M9 5l7 7-7 7"/>','weiter')}</button>`).join(''))).join('')}`},
 einstellungen(){
   const n=setNamen(),wahl=(k,o,a)=>o.map(([v,x])=>`<label>${x}<input type="radio" name="${k}" data-wahl="${k}" value="${v}" ${v===a?'checked':''}></label>`).join('');
