@@ -126,7 +126,7 @@ function karte(r,{passt=null,wahl=false,pro=true,da=true,kl=''}={}){
   <div class="name">${r.n}</div><div class="mass">${r.d?`${r.d} · ${r.a}`:t('Tropfen','Drops','Gouttes')}</div>${da?'':`<strong>${nicht}</strong>`}
   ${pro?`${antrieb(r)?`<div>${antrieb(r)}</div>`:''}<div class="${hatDaten(r)?'t':''}">${hatDaten(r)?tempText(r):t('Einsatzbereich nicht angegeben, wird unter «Guide» nicht vorgeschlagen.','Range not given, not suggested under «Guide».','Plage non indiquée, pas proposé dans «Guide».')}</div>`:''}</div></div>
   ${pro&&hatDaten(r)?`<div class="balken">${bereich(r.t,w[0],grad(-20),grad(0),'temp',true)}${bereich(r.m,w[1],t('TROCKEN','DRY','SÈCHE'),t('NASS','WET','MOUILLÉE'),'feuchte')}${bereich(r.k,w[2],t('FEIN','FINE','FIN'),t('GROB','COARSE','GROS'),'art')}</div>`:''}${Z.ansicht==='pro'?notizKnopf(r,wahl):''}</article>`}
-const abschnitt=(titel,zeilen,fuss='')=>`<section><h3>${titel}</h3><div class="liste">${zeilen}</div>${fuss?`<p class="fuss" style="margin:7px 16px">${fuss}</p>`:''}</section>`;
+const abschnitt=(titel,zeilen,fuss='')=>`<section>${titel?`<h3>${titel}</h3>`:'<br>'}<div class="liste">${zeilen}</div>${fuss?`<p class="fuss" style="margin:7px 16px">${fuss}</p>`:''}</section>`;
 const rollenZahl=n=>n===1?t('1 Rolle','1 roller','1 rouleau'):`${n} ${t('Rollen','rollers','rouleaux')}`;
 
 // ---------- Seiten
